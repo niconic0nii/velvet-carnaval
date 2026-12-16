@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0708">
+<style>:root{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Velvet Carnaval</title>
+<meta name="claude:search" content="Sitio oficial de la comunidad de WhatsApp Velvet Carnaval, con estética de teatro antiguo en terciopelo rojo y dorado. Incluye elenco, actividades, Love Alarm, un espacio de desahogo, reglamento desplegable, galería de recuerdos y botones para unirse al grupo.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,800;1,6..96,500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Cinzel:wght@500;700&display=swap">
+<style>
+/* Layout: un programa de teatro. Cada sección es un "acto": terciopelo oscuro y papel crema alternados. */
+:root{color-scheme:dark;
+--noche:#0d0708;--vino:#5a0d1b;--vino-luz:#8c1c2e;--vino-hondo:#2c060d;
+--oro:#b9975b;--oro-luz:#e3c887;--beige:#d8c3a0;--crema:#f2e8d5;--tinta:#2b1512;
+--f-titulo:"Bodoni Moda",Didot,Georgia,serif;--f-texto:"Cormorant Garamond",Garamond,Georgia,serif;--f-letrero:"Cinzel","Times New Roman",serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{cursor:default;background:var(--noche);color:var(--crema);font:500 19px/1.55 var(--f-texto);overflow-x:hidden}
+h1,h2,h3{margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--oro-luz);outline-offset:3px}
+
+/* NAV */
+.barra{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--noche);border-bottom:1px solid var(--oro)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--noche);z-index:30}
+.barra-in{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1100px;margin:auto;padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.marca{font:700 15px var(--f-letrero);letter-spacing:.14em;color:var(--oro-luz);text-decoration:none}
+.hamb{font:500 13px var(--f-letrero);letter-spacing:.12em;background:none;color:var(--crema);border:1px solid var(--oro);padding:10px 14px;min-height:44px;cursor:pointer}
+nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--vino-hondo);border-bottom:2px solid var(--oro);max-height:75vh;max-height:75dvh;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+nav.abierto{display:block}
+nav a{display:block;text-align:center;padding:13px;font:500 14px var(--f-letrero);letter-spacing:.16em;text-decoration:none;border-top:1px solid rgba(185,151,91,.25)}
+nav a.activo{color:var(--oro-luz);background:var(--vino)}
+@media(min-width:1000px){.hamb,.marca{display:none}nav{display:flex;flex-wrap:wrap;position:static;background:none;border:0;justify-content:center;flex:1}nav a{border:0;padding:10px 11px;font-size:12px}}
+
+/* SECCIONES */
+section{scroll-margin-top:calc(62px + env(safe-area-inset-top,0px))}
+.acto{padding-block:72px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.in{max-width:1000px;margin:auto}
+.oscuro{background:radial-gradient(ellipse at 50% 0,var(--vino) 0,var(--vino-hondo) 45%,var(--noche) 100%)}
+.papel{color:var(--tinta);background:radial-gradient(circle at 15% 20%,rgba(140,100,50,.18),transparent 40%),radial-gradient(circle at 85% 75%,rgba(140,100,50,.2),transparent 45%),repeating-linear-gradient(93deg,rgba(90,60,20,.035) 0 1px,transparent 1px 4px),var(--crema)}
+.cab{text-align:center;margin-bottom:38px}
+.cab h2{font:800 clamp(34px,9vw,60px)/1.05 var(--f-titulo);letter-spacing:.01em}
+.cab p{font-size:20px;max-width:560px;margin:10px auto 0}
+#mirror p{margin-bottom:16px}
+#mirror article{margin-block:32px}
+#mirror h3{font:500 30px/1.2 var(--f-titulo)}
+.filete{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--oro);margin-top:14px}
+.filete::before,.filete::after{content:"";height:1px;width:70px;background:var(--oro)}
+.marco{border:1px solid var(--oro);outline:1px solid var(--oro);outline-offset:5px;padding:22px;position:relative;min-width:0}
+.edit{border-bottom:1px dashed var(--oro);font-style:italic;opacity:.85}
+.edit::before{content:"✎ ";font-style:normal}
+
+/* BOTONES */
+.btn{display:inline-block;font:700 14px var(--f-letrero);letter-spacing:.14em;text-decoration:none;text-align:center;padding:16px 24px;min-height:48px;border:1px solid var(--oro-luz);cursor:pointer;transition:transform .2s,box-shadow .2s;background:transparent;color:var(--oro-luz)}
+.btn.lleno{background:linear-gradient(160deg,var(--oro-luz),var(--oro));color:var(--tinta);box-shadow:inset 0 0 0 3px var(--oro-luz),inset 0 0 0 4px var(--vino)}
+@media(hover:hover){.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(227,200,135,.3)}}
+.btn:active{transform:scale(.97)}
+a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:rgba(227,200,135,.25)}
+summary{-webkit-user-select:none;user-select:none}
+.papel .btn:not(.lleno){color:var(--vino);border-color:var(--vino)}
+.centro{text-align:center;margin-top:36px}
+
+/* PORTADA */
+#home{position:relative;overflow:hidden;text-align:center;padding:110px 16% 80px;background:radial-gradient(ellipse 60% 55% at 50% 38%,#9b2436 0,var(--vino) 30%,var(--vino-hondo) 65%,var(--noche) 100%)}
+.cortina{position:absolute;top:0;bottom:0;width:15%;background:repeating-linear-gradient(90deg,#2a040b 0,#7d1426 14px,#a12a3d 20px,#5a0d1b 30px,#2a040b 44px);box-shadow:0 0 40px #000;animation:abre 1.8s cubic-bezier(.6,0,.2,1) both}
+.cortina.izq{left:0;transform-origin:left;clip-path:polygon(0 0,100% 0,70% 45%,48% 66%,92% 100%,0 100%)}
+.cortina.der{right:0;transform-origin:right;clip-path:polygon(0 0,100% 0,100% 100%,8% 100%,52% 66%,30% 45%)}
+@keyframes abre{from{transform:scaleX(3.6);clip-path:polygon(0 0,100% 0,100% 45%,100% 66%,100% 100%,0 100%)}}
+.cenefa{position:absolute;top:0;left:0;right:0;height:56px;background:radial-gradient(circle at 50% 0,#8c1c2e 0,#5a0d1b 55%,#2a040b 68%,transparent 70%) 0 0/74px 56px;filter:drop-shadow(0 4px 0 var(--oro))}
+.hero-in{position:relative;max-width:700px;margin:auto;display:flex;flex-direction:column;align-items:center;gap:20px}
+h1{font:800 clamp(42px,13vw,110px)/.95 var(--f-titulo);color:var(--crema);text-shadow:0 2px 0 var(--oro),0 0 40px rgba(227,200,135,.35)}
+h1 span{display:block;font-size:.72em;font-style:italic;font-weight:500;color:var(--oro-luz)}
+.lema{font:500 clamp(13px,3.6vw,18px) var(--f-letrero);letter-spacing:.2em;color:var(--oro-luz)}
+.focos{display:flex;gap:14px;justify-content:center}
+.focos i{width:7px;height:7px;border-radius:50%;background:var(--oro-luz);box-shadow:0 0 10px 3px rgba(227,200,135,.6);animation:luz 2.4s infinite alternate}
+.focos i:nth-child(even){animation-delay:1.2s}
+@keyframes luz{to{opacity:.35}}
+
+/* TARJETAS */
+.rejilla{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.foto{aspect-ratio:4/5;max-width:100%;background:radial-gradient(ellipse at 50% 30%,#8c1c2e,#2c060d 75%);display:flex;align-items:center;justify-content:center;color:var(--oro-luz);overflow:hidden;border:6px double var(--oro);margin-bottom:16px;font:500 12px var(--f-letrero);letter-spacing:.12em;text-align:center}
+.foto.ancha{aspect-ratio:4/3}
+.foto{position:relative}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.foto b{display:block;font:italic 500 56px/1.2 var(--f-titulo)}
+.tarjeta{text-align:center}
+.tarjeta h3{font:500 27px/1.15 var(--f-titulo);margin-bottom:6px}
+.cargo{font:700 12px var(--f-letrero);letter-spacing:.14em;color:var(--vino-luz);margin-bottom:8px}
+.oscuro .cargo{color:var(--oro-luz)}
+details{border:1px solid var(--oro);margin-top:14px;text-align:left}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px 16px;min-height:48px;font:700 13px var(--f-letrero);letter-spacing:.12em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:500 24px var(--f-titulo);color:var(--oro)}
+details[open] summary::after{content:"−"}
+details>div{padding:0 16px 16px}
+.destacada{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:center;margin-bottom:48px;background:var(--vino-hondo);color:var(--crema)}
+.destacada .foto{margin:0}
+
+/* LOVE ALARM */
+#love-alarm{background:linear-gradient(180deg,#000 0 26px,transparent 26px calc(100% - 26px),#000 calc(100% - 26px)),radial-gradient(circle at 50% 35%,#a32b47,#4a0a1c 45%,#12030a 90%);text-align:center}
+.alarma{width:190px;height:190px;margin:0 auto 32px;border-radius:50%;position:relative;display:flex;align-items:center;justify-content:center;border:1px solid var(--oro);background:none;color:#ffb8c4;font-size:80px;cursor:pointer;padding:0}
+.alarma::before,.alarma::after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid #ffb8c4;animation:onda 2.6s infinite}
+.alarma::after{animation-delay:1.3s}
+@keyframes onda{to{transform:scale(1.45);opacity:0}}
+.alarma.sonando{animation:late .5s 4;background:rgba(255,184,196,.15)}
+@keyframes late{50%{transform:scale(1.12)}}
+
+/* BEHIND THE CURTAINS */
+#backstage{background:linear-gradient(90deg,rgba(0,0,0,.75),transparent 30% 70%,rgba(0,0,0,.75)),repeating-linear-gradient(90deg,#14080b 0,#2a0e15 26px,#14080b 52px);text-align:center}
+.susurro{max-width:600px;margin:auto;background:rgba(13,7,8,.88);display:flex;flex-direction:column;gap:18px}
+.vela{width:12px;height:26px;margin:0 auto;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:radial-gradient(circle at 50% 70%,#fff3c4,#e8a13c 60%,transparent);box-shadow:0 0 45px 18px rgba(232,161,60,.3);animation:luz 1.7s infinite alternate}
+
+footer{text-align:center;border-top:3px double var(--oro);padding-block:56px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;align-items:center;gap:18px}
+footer strong{font:800 clamp(28px,8vw,48px)/1.1 var(--f-titulo);color:var(--oro-luz)}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="barra"><div class="barra-in">
+  <a class="marca" href="#home">VELVET CARNAVAL</a>
+  <button class="hamb" id="hamb" aria-expanded="false" aria-controls="menu">☰ MENÚ</button>
+  <nav id="menu">
+    <a href="#home">HOME</a><a href="#about">ABOUT US</a><a href="#cast">THE CAST</a><a href="#activities">ACTIVITIES</a><a href="#love-alarm">LOVE ALARM</a><a href="#backstage">BEHIND THE CURTAINS</a><a href="#rulebook">RULEBOOK</a><a href="#archives">ARCHIVES</a><a href="#mirror">THE MIRROR</a>
+  </nav>
+</div></header>
+
+<main>
+<section id="home">
+  <div class="cortina izq"></div><div class="cortina der"></div><div class="cenefa"></div>
+  <div class="hero-in">
+    <div class="focos"><i></i><i></i><i></i><i></i><i></i></div>
+    <h1>VELVET <span>Carnaval</span></h1>
+    <p class="lema">THE SHOW MUST GO ON. ♡</p>
+    <p data-t="intro"></p>
+    <a class="btn lleno" href="#about">ENTER THE SHOW</a>
+    <a class="btn wa">JOIN THE SHOW</a>
+  </div>
+</section>
+
+<section id="about" class="acto papel"><div class="in">
+  <div class="cab"><h2>About Us</h2><p data-t="about"></p><div class="filete">♡</div></div>
+  <div class="rejilla" id="aboutList"></div>
+  <div class="centro"><p class="cargo">FRASE REPRESENTATIVA</p><p style="font:500 28px/1.3 var(--f-titulo)">THE SHOW MUST GO ON.</p><p style="font:italic 500 24px/1.3 var(--f-titulo)">El espectáculo debe continuar. ♡</p></div>
+</div></section>
+
+<section id="cast" class="acto oscuro"><div class="in">
+  <div class="cab"><h2>The Cast</h2><div class="filete">♡</div></div>
+  <div class="rejilla" id="castList"></div>
+</div></section>
+
+<section id="activities" class="acto papel"><div class="in">
+  <div class="cab"><h2>Activities</h2><p data-t="act"></p><div class="filete">♡</div></div>
+  <div id="featured"></div>
+  <div class="rejilla" id="actList"></div>
+</div></section>
+
+<section id="love-alarm" class="acto"><div class="in">
+  <div class="cab"><h2>Love Alarm</h2><p data-t="love"></p><div class="filete">♡</div></div>
+  <button class="alarma" id="alarma" aria-label="Hacer latir el corazón">♥&#xFE0E;</button>
+  <p data-t="love2" style="max-width:560px;margin:18px auto"></p>
+  <p data-t="love3" style="font:italic 500 24px/1.3 var(--f-titulo)"></p>
+  <div class="centro"><a class="btn wa">JOIN THE SHOW</a></div>
+</div></section>
+
+<section id="backstage" class="acto"><div class="in">
+  <div class="susurro marco">
+    <div class="vela" aria-hidden="true"></div>
+    <h2 style="font:500 34px/1.15 var(--f-titulo)">Behind the Curtains</h2>
+    <p lang="en"><em>Some things are better said behind the curtains.</em></p>
+    <p data-t="curtains0"></p>
+    <p data-t="curtains"></p>
+    <a class="btn wa">JOIN VELVET CARNAVAL</a>
+  </div>
+</div></section>
+
+<section id="rulebook" class="acto papel"><div class="in" style="max-width:700px">
+  <div class="cab"><h2>Rulebook</h2><div class="filete">♡</div></div>
+  <div id="ruleList"></div>
+</div></section>
+
+<section id="archives" class="acto oscuro"><div class="in">
+  <div class="cab"><h2>Archives</h2><p data-t="arch"></p><div class="filete">♡</div></div>
+  <div style="text-align:center;max-width:600px;margin:auto"><p data-t="arch2"></p><p data-t="arch3" style="margin-top:18px;font-style:italic"></p></div>
+  <div class="rejilla" id="archList"></div>
+</div></section>
+<section id="mirror" class="acto papel"><div class="in" style="max-width:700px">
+  <div class="cab"><h2>The Carnival of the Mirror</h2><div class="filete">♡</div></div>
+  <p>En Ciudad Chocomilk existe un carnaval que aparece únicamente a las 3:33 de la madrugada.</p>
+  <p>Algunos lo conocen como El Carnaval del Espejo.</p>
+  <p>Dicen que todo lo que encuentras dentro de él es un reflejo de aquello que alguna vez escondiste, de lo que todavía guardas o de aquello que ni siquiera te atreves a reconocer.</p>
+  <p>Nadie sabe con certeza quién lo construyó ni por qué aparece. Sin embargo, hay dos figuras que parecen estar ligadas a su existencia.</p>
+  <article class="marco"><h3>STOLAS</h3><p class="cargo">The Ringmaster</p>
+    <p>Es el dueño del carnaval. Un presentador sensible, melancólico y difícil de comprender. No es completamente bueno ni completamente malo; sus motivos son tan confusos como el lugar que dirige.</p>
+    <p>Hace siglos realizó un trato con el propósito de no olvidar a alguien. Desde entonces, el carnaval existe.</p>
+    <p>Pero hay algo que los visitantes no suelen ver: cuando alguien contempla su verdadero reflejo, puede encontrar una sombra de Stolas, con lágrimas recorriendo su rostro.</p></article>
+  <article class="marco"><h3>WYATT CALLOW</h3><p class="cargo">The Fool</p>
+    <p>Wyatt es el único que, aparentemente, nunca debió pertenecer al carnaval.</p>
+    <p>La historia cuenta que entró como visitante cuando era apenas un niño y que jamás consiguió salir. O al menos eso fue lo que todos creyeron.</p>
+    <p>En realidad, Wyatt era la entidad que aparecía en los espejos del circo. Un error dentro de aquel mundo, capaz de atravesar los reflejos y aparecer frente a los visitantes.</p>
+    <p>A diferencia de lo que cabría esperar, no era una presencia que buscara asustar. Era un bufón que conseguía hacer reír de verdad.</p></article>
+  <p>Hasta que un día, el carnaval desapareció.</p>
+  <p>Pasaron mil años.</p>
+  <p>Y cuando todos creían que jamás volvería, sus puertas reaparecieron.</p>
+  <p>Un nuevo nombre. Una nueva identidad.</p>
+  <p style="text-align:center;font:800 32px/1.2 var(--f-titulo);color:var(--vino)">VELVET CARNAVAL.</p>
+  <p style="text-align:center"><em>El espectáculo está por comenzar.</em></p>
+</div></section>
+</main>
+
+<footer>
+  <div class="focos"><i></i><i></i><i></i><i></i><i></i></div>
+  <p class="lema">VELVET CARNAVAL</p>
+  <strong>THE SHOW MUST GO ON. ♡</strong>
+  <a class="btn lleno wa">JOIN VELVET CARNAVAL</a>
+  <a class="btn" href="#home">VOLVER AL INICIO</a>
+</footer>
+
+<script>
+/* =========================================================
+   ✎ EDITA AQUÍ. Cambia solo lo que está entre comillas.
+   Lo que empieza con [ se muestra marcado como "editable".
+   En "foto" pon la imagen (o déjalo "" para el marco vacío).
+   ========================================================= */
+const WHATSAPP = "https://chat.whatsapp.com/KEHmeP8kkKx9JuPVtXkxLa?s=cl&p=i&iam=2";
+
+const TEXTOS = {
+  intro: "Bienvenidos a Velvet Carnaval. Consulta aquí la información de nuestra comunidad, sus integrantes, actividades y espacios.",
+  about: "Información general sobre Velvet Carnaval, nuestra comunidad y su funcionamiento.",
+  act: "Aquí encontrarás las actividades de Velvet Carnaval, junto con sus mecanismos e instrucciones de participación.",
+  love: "Un espacio dedicado a las cartitas.",
+  love2: "Aquí podrás dejar mensajes para otras personas, expresar algo que quizá no te animas a decir directamente o simplemente dedicar unas palabras.",
+  love3: "Cada carta tiene algo que contar. ♡",
+  curtains0: "No todo ocurre frente al escenario.",
+  curtains: "Este es un espacio para desahogarse, compartir lo que llevas dentro y hablar de aquello que quizá prefieres mantener detrás de las cortinas.",
+  arch: "Todo espectáculo deja algo detrás.",
+  arch2: "Este apartado estará dedicado a guardar recuerdos, momentos especiales, eventos y experiencias que formen parte de la historia de Velvet Carnaval.",
+  arch3: "Por ahora, el archivo está vacío. Apenas estamos abriendo las puertas."
+};
+
+const ABOUT = [
+  ["Nuestra historia", "Velvet Carnaval nació el 15 de diciembre de 2026 como un espacio para reunir personas, compartir momentos y crear nuevas experiencias. Nuestra historia apenas comienza, pero esperamos que cada integrante pueda formar parte de ella y dejar su propia huella."],
+  ["Objetivo del team", "Crear una comunidad donde podamos convivir, conocer personas, participar en actividades y compartir buenos momentos. Queremos que Velvet Carnaval sea un espacio dinámico, creativo y abierto a nuevas experiencias."],
+  ["Nuestra identidad", "Somos Velvet Carnaval: una comunidad con estética teatral, un aire misterioso y una identidad inspirada en los antiguos carnavales. Nos gusta el espectáculo, la creatividad y todo aquello que ocurre detrás de las cortinas."],
+  ["Fecha de creación", "15 de diciembre de 2026."]
+];
+
+const CAST = [  // copia una línea completa para agregar a alguien
+  {nombre:"STOLAS", cargo:"Owner", texto:"Dueño del carnaval y presentador del espectáculo.", foto:""},
+  {nombre:"WYATT CALLOW", cargo:"Co-owner", texto:"Parte fundamental de la historia del Carnaval del Espejo.", foto:""}
+];
+
+const DESTACADAS = [
+  {nombre:"Actividad destacada", texto:"Todavía no hay una actividad destacada. El primer gran espectáculo está por comenzar.", foto:""},
+  {nombre:"Segunda actividad destacada", texto:"Este espacio se actualizará cuando tengamos una actividad que merezca ocupar el escenario principal.", foto:""}
+];
+
+const ACTIVIDADES = [  // cuando haya instrucciones, agrégalas en pasos:""
+  {nombre:"Dinámica uno", texto:"Próximamente.", pasos:"", foto:""},
+  {nombre:"Dinámica dos", texto:"Próximamente.", pasos:"", foto:""},
+  {nombre:"Dinámica tres", texto:"Próximamente.", pasos:"", foto:""}
+];
+
+const REGLAS = [
+  "Evitar el spam.",
+  "No compartir contenido gore ni material +18.",
+  "Respetar a los demás integrantes.",
+  "Mantener una convivencia sana.",
+  "Participar de manera respetuosa en las actividades."
+];
+
+// Para agregar un recuerdo: {titulo:"", fecha:"", texto:"", foto:""},
+const RECUERDOS = [];
+
+/* ===== De aquí para abajo no necesitas mover nada ===== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const t = s => s.startsWith("[") ? `<span class="edit">${esc(s.slice(1,-1))}</span>` : esc(s);
+const foto = (src, alt, extra="") => `<div class="foto ${extra}">${src ? `<img src="${esc(src)}" alt="${esc(alt)}">` : `<span><b>VC</b>ESPACIO PARA FOTO</span>`}</div>`;
+
+document.querySelectorAll("[data-t]").forEach(e => e.innerHTML = t(TEXTOS[e.dataset.t]));
+$("aboutList").innerHTML = ABOUT.map(([h,p]) => `<article class="marco tarjeta"><h3>${h}</h3><p>${t(p)}</p></article>`).join("");
+$("castList").innerHTML = CAST.map(c => `<article class="marco tarjeta">${foto(c.foto,c.nombre)}<h3>${t(c.nombre)}</h3><p class="cargo">${t(c.cargo)}</p><p>${t(c.texto)}</p></article>`).join("");
+const pasos = a => !a.pasos ? "" : `<details><summary>INSTRUCCIONES</summary><div>${t(a.pasos)}</div></details>`;
+$("featured").innerHTML = DESTACADAS.map(d => `<article class="marco destacada">${foto(d.foto,d.nombre,"ancha")}<div><h3 style="font:500 30px/1.2 var(--f-titulo);margin-bottom:10px">${t(d.nombre)}</h3><p>${t(d.texto)}</p></div></article>`).join("");
+$("actList").innerHTML = ACTIVIDADES.map(a => `<article class="marco tarjeta">${foto(a.foto,a.nombre,"ancha")}<h3>${t(a.nombre)}</h3><p>${t(a.texto)}</p>${pasos(a)}</article>`).join("");
+$("ruleList").innerHTML = `<details><summary>REGLAS GENERALES Y PARTICIPACIÓN</summary><div><p>Para mantener una buena convivencia dentro de Velvet Carnaval, es importante respetar las reglas generales de la comunidad.</p><ul>${REGLAS.map(x=>`<li>${t(x)}</li>`).join("")}</ul><p>La idea es disfrutar del espectáculo sin arruinar la experiencia de los demás.</p></div></details>`;
+$("archList").innerHTML = RECUERDOS.map(r => `<article class="marco tarjeta">${foto(r.foto,r.titulo,"ancha")}<p class="cargo">${t(r.fecha)}</p><h3>${t(r.titulo)}</h3><p>${t(r.texto)}</p></article>`).join("");
+
+document.querySelectorAll(".wa").forEach(a => { a.href = WHATSAPP; a.target = "_blank"; a.rel = "noopener noreferrer"; });
+
+const menu = $("menu"), hamb = $("hamb");
+const abrir = v => { menu.classList.toggle("abierto", v); hamb.setAttribute("aria-expanded", v); hamb.textContent = v ? "✕ CERRAR" : "☰ MENÚ"; };
+hamb.addEventListener("click", () => abrir(!menu.classList.contains("abierto")));
+document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
+  e.preventDefault(); abrir(false);
+  $(a.getAttribute("href").slice(1)).scrollIntoView({behavior:"smooth"});
+}));
+
+if ("IntersectionObserver" in window) {
+  const obs = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) menu.querySelectorAll("a").forEach(a => a.classList.toggle("activo", a.getAttribute("href") === "#" + e.target.id));
+  }), {rootMargin:"-45% 0px -50% 0px"});
+  document.querySelectorAll("main section").forEach(s => obs.observe(s));
+}
+
+// Cerrar el menú al tocar fuera o con Escape
+document.addEventListener("click", e => { if (!e.target.closest(".barra")) abrir(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") abrir(false); });
+
+$("alarma").addEventListener("click", e => {
+  const b = e.currentTarget; b.classList.remove("sonando"); void b.offsetWidth; b.classList.add("sonando");
+});
+</script>
+
+</body>
+</html>
